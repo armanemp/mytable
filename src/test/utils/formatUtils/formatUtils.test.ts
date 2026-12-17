@@ -67,6 +67,13 @@ describe('formatUtils', () => {
       expect(result).toContain('2024')
     })
 
+    it('accepts Persian digits in ISO dates', () => {
+      const result = formatUtils('۲۰۲۴-۰۱-۱۵', 'date')
+      expect(result).toContain('Jan')
+      expect(result).toContain('15')
+      expect(result).toContain('2024')
+    })
+
     it('returns original value for invalid date', () => {
       expect(formatUtils('not-a-date', 'date')).toBe('not-a-date')
     })
