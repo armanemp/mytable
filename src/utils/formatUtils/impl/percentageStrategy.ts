@@ -1,4 +1,3 @@
-import { locale } from '@/config/locale/localesConfig'
 import { getCurrentIntlLocale } from '@/utils/locale/localeUtils'
 import type { FormatUtilStrategy } from '../formatUtilStrategy.types'
 import { tryParseNumber } from '../utils'
