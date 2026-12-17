@@ -166,3 +166,67 @@
     size: A4 landscape;
   }
 }
+
+
+/* RTL layout support for Arabic and Persian. */
+:root[dir='rtl'] body {
+  direction: rtl;
+}
+
+:root[lang='fa'][dir='rtl'] body,
+:root[lang='fa'][dir='rtl'] button,
+:root[lang='fa'][dir='rtl'] input,
+:root[lang='fa'][dir='rtl'] select,
+:root[lang='fa'][dir='rtl'] textarea {
+  font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+}
+
+:root[dir='rtl'] .text-left { text-align: right !important; }
+:root[dir='rtl'] .text-right { text-align: left !important; }
+
+:root[dir='rtl'] .ml-auto { margin-left: 0 !important; margin-right: auto !important; }
+:root[dir='rtl'] .mr-auto { margin-right: 0 !important; margin-left: auto !important; }
+:root[dir='rtl'] .ml-1 { margin-left: 0 !important; margin-right: 0.25rem !important; }
+:root[dir='rtl'] .ml-2 { margin-left: 0 !important; margin-right: 0.5rem !important; }
+:root[dir='rtl'] .ml-3 { margin-left: 0 !important; margin-right: 0.75rem !important; }
+:root[dir='rtl'] .ml-4 { margin-left: 0 !important; margin-right: 1rem !important; }
+:root[dir='rtl'] .mr-1 { margin-right: 0 !important; margin-left: 0.25rem !important; }
+:root[dir='rtl'] .mr-2 { margin-right: 0 !important; margin-left: 0.5rem !important; }
+:root[dir='rtl'] .mr-3 { margin-right: 0 !important; margin-left: 0.75rem !important; }
+:root[dir='rtl'] .mr-4 { margin-right: 0 !important; margin-left: 1rem !important; }
+
+:root[dir='rtl'] [class~='pl-1'] { padding-left: 0 !important; padding-right: 0.25rem !important; }
+:root[dir='rtl'] [class~='pl-2'] { padding-left: 0 !important; padding-right: 0.5rem !important; }
+:root[dir='rtl'] [class~='pl-3'] { padding-left: 0 !important; padding-right: 0.75rem !important; }
+:root[dir='rtl'] [class~='pl-4'] { padding-left: 0 !important; padding-right: 1rem !important; }
+:root[dir='rtl'] [class~='pl-8'] { padding-left: 0 !important; padding-right: 2rem !important; }
+:root[dir='rtl'] [class~='pr-1'] { padding-right: 0 !important; padding-left: 0.25rem !important; }
+:root[dir='rtl'] [class~='pr-2'] { padding-right: 0 !important; padding-left: 0.5rem !important; }
+:root[dir='rtl'] [class~='pr-3'] { padding-right: 0 !important; padding-left: 0.75rem !important; }
+:root[dir='rtl'] [class~='pr-4'] { padding-right: 0 !important; padding-left: 1rem !important; }
+:root[dir='rtl'] [class~='pr-8'] { padding-right: 0 !important; padding-left: 2rem !important; }
+
+/* Mirror the side borders used by the editor's left and right panels. */
+:root[dir='rtl'] .border-r { border-right-width: 0 !important; border-left-width: 1px !important; }
+:root[dir='rtl'] .border-l { border-left-width: 0 !important; border-right-width: 1px !important; }
+:root[dir='rtl'] .border-l-4 { border-left-width: 0 !important; border-right-width: 4px !important; }
+:root[dir='rtl'] .border-r-4 { border-right-width: 0 !important; border-left-width: 4px !important; }
+
+/* The first frozen table column and its resize grip move to the right edge. */
+:root[dir='rtl'] .sticky.left-0 { left: auto !important; right: 0 !important; }
+:root[dir='rtl'] [data-axis='column'] { right: auto !important; left: 0 !important; }
+
+:root[dir='rtl'] .lucide-chevron-right { transform: scaleX(-1); }
+:root[dir='rtl'] .lucide-chevron-right.rotate-90 { transform: rotate(90deg) scaleX(-1); }
+
+:root[dir='rtl'] [data-table-container],
+:root[dir='rtl'] [data-table-container] table {
+  direction: rtl;
+}
+
+@media (min-width: 768px) {
+  :root[dir='rtl'] .md\\:ml-6 {
+    margin-left: 0 !important;
+    margin-right: 1.5rem !important;
+  }
+}
