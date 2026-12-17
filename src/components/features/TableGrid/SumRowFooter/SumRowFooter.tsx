@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SumRowFooterProps } from './SumRowFooter.types'
+import { getCurrentIntlLocale } from '@/utils/locale/localeUtils'
 
 export function SumRowFooter({ cells, sumCols, columnTotals, borderStyle, borderColor, columnTextAlign, cellTextAlign }: SumRowFooterProps): ReactNode {
   const { t } = useTranslation(['common', 'table'])
@@ -20,13 +21,13 @@ export function SumRowFooter({ cells, sumCols, columnTotals, borderStyle, border
               className="px-2 py-1.5"
               style={{
                 border: borderStyle === 'none' ? 'none' : `1px ${borderStyle} ${borderColor}`,
-                textAlign: (cellTextAlign[`R${cells.length}C${colIndex}`] || columnTextAlign[colIndex] || 'left') as React.CSSProperties['textAlign'],
+                textAlign: (cellTextAlign[`R${cells.length}C${colIndex}`] || columnTextAlign[colIndex] || 'start') as React.CSSProperties['textAlign'],
               }}
             >
               {isSum ? (
                 <span>
                   {isFirstSum ? <span className="mr-1 text-text-muted">{t('table.sum')}:</span> : null}
-                  {total.toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
+                  {total.toLocaleString(getCurrentIntlLocale(), { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
                 </span>
               ) : ''}
             </td>
