@@ -16,6 +16,14 @@ describe('formatUtils', () => {
       expect(formatUtils('1234', 'number')).toBe('1,234')
     })
 
+    it('parses Persian digits and separators', () => {
+      expect(formatUtils('۱۲۳۴٫۵', 'number')).toBe('1,234.5')
+    })
+
+    it('parses Arabic-Indic digits', () => {
+      expect(formatUtils('١٢٣٤٫٥', 'number')).toBe('1,234.5')
+    })
+
     it('returns original value for non-numeric input', () => {
       expect(formatUtils('abc', 'number')).toBe('abc')
     })
@@ -40,6 +48,10 @@ describe('formatUtils', () => {
     it('treats values > 1 as already-integer percentages', () => {
       const result = formatUtils('25', 'percentage')
       expect(result).toContain('25')
+    })
+
+    it('parses Persian percentage digits and symbol', () => {
+      expect(formatUtils('۱۵٪', 'percentage')).toContain('15')
     })
 
     it('returns original value for non-numeric input', () => {
