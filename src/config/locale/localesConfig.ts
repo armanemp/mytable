@@ -21,6 +21,7 @@ export const locale = {
 export const LOCALES: LocaleConfig[] = [
   { code: 'en', name: 'English', dir: 'ltr' },
   { code: 'ar', name: 'العربية', dir: 'rtl' },
+  { code: 'fa', name: 'فارسی', dir: 'rtl' },
   { code: 'fr', name: 'Français', dir: 'ltr' },
   { code: 'es', name: 'Español', dir: 'ltr' },
   { code: 'pt', name: 'Português', dir: 'ltr' },
