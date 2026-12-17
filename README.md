@@ -76,8 +76,8 @@ Tablesmit is a browser-based table editor built for writers, analysts, and resea
 
 
 ### Other
-- Internationalisation: 8 languages (English, Arabic, French, Spanish, Portuguese, Japanese, German, Norwegian)
-- RTL support for Arabic
+- Internationalisation: 10 languages (English, Arabic, Persian, French, Spanish, Portuguese, Japanese, German, Norwegian, Yoruba)
+- RTL support for Arabic and Persian
 - Keyboard shortcuts — press `?` or `Ctrl+/` to open the shortcut reference
 
 ### Keyboard shortcuts
