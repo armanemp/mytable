@@ -230,6 +230,7 @@ function TableCaptionRaw({
           <TooltipTrigger asChild>
             <button
               type="button"
+              data-physical-align
               data-print-hide data-export-hide
               className={cn('w-full text-sm italic text-text-muted hover:text-text-secondary', alignClass)}
               onClick={() => setEditing(true)}
@@ -246,6 +247,7 @@ function TableCaptionRaw({
       return (
         <>
           <textarea
+            data-physical-align
             dir="auto"
             ref={textareaRef}
             value={value}
@@ -269,6 +271,7 @@ function TableCaptionRaw({
       <Tooltip>
         <TooltipTrigger asChild>
           <p
+            data-physical-align
             dir="auto"
             className={cn('cursor-text text-sm font-medium', alignClass)}
             style={combinedStyle}
