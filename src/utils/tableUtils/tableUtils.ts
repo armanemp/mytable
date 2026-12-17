@@ -1,6 +1,7 @@
 import type { CellData } from '../../types/table/cell.types'
 import type { ColumnFormat } from '../../config/columnFormats/columnFormats.types'
 import { buildCellId } from '../cell/cellUtils'
+import { tryParseNumber } from '../formatUtils/utils'
 
 export function createCell(row: number, col: number, value = ''): CellData {
   return {
@@ -108,8 +109,8 @@ export function getSumColumnIndices(cells: CellData[][], cols: number): number[]
 export function computeColumnSum(cells: { value: string }[]): number {
   let total = 0
   for (const cell of cells) {
-    const num = Number(cell.value.replace(/[$,%\s,]/g, ''))
-    if (!Number.isNaN(num)) total += num
+    const num = tryParseNumber(cell.value)
+    if (num !== null) total += num
   }
   return total
 }
@@ -129,9 +130,9 @@ export function sortRows(
       if (aVal === '') return 1
       if (bVal === '') return -1
 
-      const aNum = parseFloat(aVal)
-      const bNum = parseFloat(bVal)
-      const isNumeric = !Number.isNaN(aNum) && !Number.isNaN(bNum)
+      const aNum = tryParseNumber(aVal)
+      const bNum = tryParseNumber(bVal)
+      const isNumeric = aNum !== null && bNum !== null
       const compared = isNumeric ? aNum - bNum : aVal.localeCompare(bVal)
       return direction === 'asc' ? compared : -compared
     })
@@ -144,9 +145,9 @@ export function sortRows(
     if (aVal === '') return 1
     if (bVal === '') return -1
 
-    const aNum = parseFloat(aVal)
-    const bNum = parseFloat(bVal)
-    const isNumeric = !Number.isNaN(aNum) && !Number.isNaN(bNum)
+    const aNum = tryParseNumber(aVal)
+    const bNum = tryParseNumber(bVal)
+    const isNumeric = aNum !== null && bNum !== null
     const compared = isNumeric ? aNum - bNum : aVal.localeCompare(bVal)
     return direction === 'asc' ? compared : -compared
   })
