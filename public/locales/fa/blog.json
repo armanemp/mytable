@@ -1,0 +1,35 @@
+{
+  "blog": {
+    "heading": "نوشتارهایی دربارهٔ جدول، ساختار و تفکر تحلیلی",
+    "featured": "ویژه",
+    "minRead": "{{count}} دقیقه مطالعه",
+    "openBrand": "باز کردن {{name}}",
+    "ctaTitle": "{{name}} را رایگان و بدون ثبت‌نام امتحان کنید.",
+    "backToBlog": "بازگشت به وبلاگ",
+    "empty": "هنوز مطلبی منتشر نشده است. بعداً دوباره سر بزنید.",
+    "copiedToClipboard": "در کلیپ‌بورد کپی شد",
+    "failedToCopy": "کپی انجام نشد",
+    "copyCode": "کپی کد",
+    "search": "جست‌وجوی مطالب وبلاگ",
+    "searchPlaceholder": "جست‌وجو بر اساس عنوان، محتوا یا برچسب…",
+    "clearSearch": "پاک‌کردن جست‌وجو",
+    "resultsCount": "نمایش {{count}} از {{total}} مطلب",
+    "learnMore": "ادامهٔ مطلب",
+    "browsePosts": "مشاهدهٔ مطالب دیگر"
+  },
+  "pagination": {
+    "page": "صفحهٔ {{current}} از {{total}}",
+    "prev": "قبلی",
+    "next": "بعدی",
+    "prevAria": "رفتن به صفحهٔ قبلی",
+    "nextAria": "رفتن به صفحهٔ بعدی",
+    "pageAria": "رفتن به صفحهٔ {{number}}"
+  },
+  "search": {
+    "ariaLabel": "جست‌وجو",
+    "placeholder": "جست‌وجو…",
+    "clear": "پاک‌کردن جست‌وجو",
+    "noResults": "نتیجه‌ای برای جست‌وجوی شما پیدا نشد.",
+    "resultsCount": "نمایش {{count}} از {{total}} نتیجه"
+  }
+}
