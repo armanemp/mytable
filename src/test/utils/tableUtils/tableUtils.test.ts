@@ -207,6 +207,12 @@ describe('sortRows', () => {
     expect(sorted.map((row) => row[0].value)).toEqual(['a', 'b', 'c'])
   })
 
+  it('sorts Persian digit values numerically', () => {
+    const rows = tableWithValues([['۱۲'], ['۲'], ['۱']])
+    const sorted = sortRows(rows, 0, 'asc')
+    expect(sorted.map((row) => row[0].value)).toEqual(['۱', '۲', '۱۲'])
+  })
+
   it('sorts numeric column numerically', () => {
     const rows = tableWithValues([['10'], ['2'], ['1']])
     const sorted = sortRows(rows, 0, 'asc')
@@ -281,6 +287,10 @@ describe('sortRows', () => {
 })
 
 describe('computeColumnSum', () => {
+  it('sums Persian values with Persian decimal and grouping separators', () => {
+    expect(computeColumnSum([{ value: '۱٬۲۵۰٫۵' }, { value: '۲۵۰' }])).toBe(1500.5)
+  })
+
   it('sums numeric values', () => {
     expect(computeColumnSum([{ value: '10' }, { value: '20' }, { value: '30' }])).toBe(60)
   })
