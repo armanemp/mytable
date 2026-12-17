@@ -183,6 +183,8 @@
 
 :root[dir='rtl'] .text-left { text-align: right !important; }
 :root[dir='rtl'] .text-right { text-align: left !important; }
+:root[dir='rtl'] [data-physical-align].text-left { text-align: left !important; }
+:root[dir='rtl'] [data-physical-align].text-right { text-align: right !important; }
 
 :root[dir='rtl'] .ml-auto { margin-left: 0 !important; margin-right: auto !important; }
 :root[dir='rtl'] .mr-auto { margin-right: 0 !important; margin-left: auto !important; }
