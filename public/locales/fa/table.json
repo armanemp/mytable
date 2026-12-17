@@ -251,7 +251,9 @@
     "undoActions": "واگرد ({{count}} عملیات)",
     "undoActions_plural": "واگرد ({{count}} عملیات)",
     "nothingToUndo": "عملیاتی برای بازگردانی وجود ندارد",
-    "addRemove": "افزودن/حذف"
+    "addRemove": "افزودن/حذف",
+    "copyCsv": "کپی به‌صورت CSV",
+    "copyMarkdown": "کپی به‌صورت Markdown"
   },
   "format": {
     "csv": "CSV",
