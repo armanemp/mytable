@@ -75,7 +75,10 @@
     "closePanelOverlay": "بستن لایهٔ رویی پنل",
     "closePanel": "بستن پنل",
     "tableWorkspace": "محیط ویرایش جدول",
-    "tableControls": "ابزارهای ویرایش جدول"
+    "tableControls": "ابزارهای ویرایش جدول",
+    "resizeCaption": "تغییر ارتفاع عنوان جدول",
+    "columnFormattingControls": "کنترل‌های قالب‌بندی ستون‌ها",
+    "columnType": "نوع ستون {{index}}"
   },
   "shortcutKeys": {
     "ctrlZ": "Ctrl+Z",
