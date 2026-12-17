@@ -79,7 +79,7 @@ describe('lazy locale loading', () => {
     ).length
   }
 
-  it('only fetches the detected language on init (not all 7)', () => {
+  it('only fetches the detected language on init (not every locale)', () => {
     const totalNonEn = fetchSpy.mock.calls.filter(
       call => typeof call[0] === 'string' && call[0].includes('/locales/')
     ).length
