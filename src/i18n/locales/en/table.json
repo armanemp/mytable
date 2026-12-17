@@ -251,7 +251,9 @@
     "undoActions": "Undo ({{count}} action)",
     "undoActions_plural": "Undo ({{count}} actions)",
     "nothingToUndo": "Nothing to undo",
-    "addRemove": "Add/Remove"
+    "addRemove": "Add/Remove",
+    "copyCsv": "Copy as CSV",
+    "copyMarkdown": "Copy as Markdown"
   },
   "format": {
     "csv": "CSV",
