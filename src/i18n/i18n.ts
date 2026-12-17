@@ -120,12 +120,13 @@ if (!i18n.isInitialized) {
 }
 
 i18n.on('languageChanged', (lng) => {
-  const locale = LOCALES.find((l) => l.code === lng)
+  const normalizedLng = lng.split('-')[0] ?? i18nConfig.fallbackLng
+  const locale = LOCALES.find((l) => l.code === normalizedLng)
   if (locale) {
     document.documentElement.dir = locale.dir
-    document.documentElement.lang = lng
+    document.documentElement.lang = normalizedLng
   }
-  loadLocale(lng)
+  loadLocale(normalizedLng)
 })
 
 export default i18n
