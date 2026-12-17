@@ -48,27 +48,27 @@ describe('locale', () => {
 })
 
 describe('LOCALES', () => {
-  it('has 9 supported languages', () => {
-    expect(LOCALES).toHaveLength(9)
+  it('has 10 supported languages', () => {
+    expect(LOCALES).toHaveLength(10)
   })
 
   it('includes English as the first entry', () => {
     expect(LOCALES[0]).toMatchObject({ code: 'en', name: 'English', dir: 'ltr' })
   })
 
-  it('includes Arabic with rtl direction', () => {
-    const ar = LOCALES.find(l => l.code === 'ar')
-    expect(ar).toMatchObject({ code: 'ar', name: 'العربية', dir: 'rtl' })
+  it('includes Arabic and Persian with rtl direction', () => {
+    expect(LOCALES.find(l => l.code === 'ar')).toMatchObject({ code: 'ar', name: 'العربية', dir: 'rtl' })
+    expect(LOCALES.find(l => l.code === 'fa')).toMatchObject({ code: 'fa', name: 'فارسی', dir: 'rtl' })
   })
 
   it('includes all expected language codes', () => {
     const codes = LOCALES.map(l => l.code).sort()
-    expect(codes).toEqual(['ar', 'de', 'en', 'es', 'fr', 'ja', 'no', 'pt', 'yo'])
+    expect(codes).toEqual(['ar', 'de', 'en', 'es', 'fa', 'fr', 'ja', 'no', 'pt', 'yo'])
   })
 
-  it('marks only Arabic as rtl', () => {
+  it('marks Arabic and Persian as rtl', () => {
     LOCALES.forEach(l => {
-      if (l.code === 'ar') {
+      if (l.code === 'ar' || l.code === 'fa') {
         expect(l.dir).toBe('rtl')
       } else {
         expect(l.dir).toBe('ltr')
