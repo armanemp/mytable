@@ -162,7 +162,7 @@ export function TableMakerContent(): ReactNode {
           </Suspense>
         </aside>
 
-        <section className="relative flex min-w-0 flex-1 flex-col" aria-label="Editable table workspace" onContextMenu={handleWsContext}>
+        <section className="relative flex min-w-0 flex-1 flex-col" aria-label={t('aria.tableWorkspace', 'Editable table workspace')} onContextMenu={handleWsContext}>
           <StatusBar rows={rows} cols={cols} />
           <div ref={exportRef} className="flex flex-col min-w-0 w-fit" data-export-ref>
             <TableGrid tableRef={tableRef} findMatches={matches} currentFindMatch={currentMatch} caption={{ value: caption, onChange: setCaption, alignment: captionAlignment, onAlignmentChange: setCaptionAlignment, tableWidth, textColor: captionTextColor, bgColor: captionBgColor, onTextColorChange: setCaptionTextColor, onBgColorChange: setCaptionBgColor, italic: captionItalic, onItalicChange: setCaptionItalic }} blurTableRef={blurTableRef} sortedRows={sortedRows} sortedToOriginal={sortedToOriginal} toggleSort={toggleSort} sortAsc={sortAsc} sortDesc={sortDesc} activeSortCol={activeSortCol} activeSortDir={activeSortDir} isSortDisabled={isSortDisabled} />
@@ -282,7 +282,7 @@ export function TableMakerContent(): ReactNode {
           ) : null}
         </section>
 
-        <aside aria-label="Table editing controls" className="hidden w-sidebar-right flex-none flex-col gap-8 overflow-y-auto border-l border-border bg-surface p-6 lg:flex" data-sidebar-right>
+        <aside aria-label={t('aria.tableControls', 'Table editing controls')} className="hidden w-sidebar-right flex-none flex-col gap-8 overflow-y-auto border-l border-border bg-surface p-6 lg:flex" data-sidebar-right>
           <Suspense fallback={<PanelLoader />}>
             <ExportPanel onExport={handleExport} exportingFormat={exportingFormat} exportQuality={exportQuality} onExportQualityChange={setExportQuality} />
             <BorderPanel />
@@ -294,7 +294,7 @@ export function TableMakerContent(): ReactNode {
 
       <MobileFloatingActions onOpenSettings={() => setActiveSheet('settings')} onOpenPresets={() => setActiveSheet('presets')} />
 
-      <MobileSheet title={activeSheet === 'settings' ? 'Settings' : 'Presets'} open={activeSheet !== null} onClose={() => setActiveSheet(null)}>
+      <MobileSheet title={activeSheet === 'settings' ? t('table.mobileSheet.settings', 'Settings') : t('table.mobileSheet.presets', 'Presets')} open={activeSheet !== null} onClose={() => setActiveSheet(null)}>
         {activeSheet === 'settings' ? (
           <Suspense fallback={<PanelLoader />}>
             <div className="space-y-8">
