@@ -1,0 +1,28 @@
+{
+  "features": {
+    "heading": "امکانات",
+    "subtext": "تمام ابزارهای موردنیاز برای ساخت جدول‌های منظم و ساختاریافته.",
+    "learnMore": "اطلاعات بیشتر",
+    "emptyState": "هنوز امکانی فهرست نشده است.",
+    "searchPlaceholder": "جست‌وجوی امکانات بر اساس نام یا توضیح…",
+    "benefits": "مزایا",
+    "howItWorks": "نحوهٔ کار",
+    "useCases": "موارد استفاده",
+    "relatedFeatures": "امکانات مرتبط"
+  },
+  "pagination": {
+    "page": "صفحهٔ {{current}} از {{total}}",
+    "prev": "قبلی",
+    "next": "بعدی",
+    "prevAria": "رفتن به صفحهٔ قبلی",
+    "nextAria": "رفتن به صفحهٔ بعدی",
+    "pageAria": "رفتن به صفحهٔ {{number}}"
+  },
+  "search": {
+    "ariaLabel": "جست‌وجو",
+    "placeholder": "جست‌وجو…",
+    "clear": "پاک‌کردن جست‌وجو",
+    "noResults": "نتیجه‌ای برای جست‌وجوی شما پیدا نشد.",
+    "resultsCount": "نمایش {{count}} از {{total}} نتیجه"
+  }
+}
