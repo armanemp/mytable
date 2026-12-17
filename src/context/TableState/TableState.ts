@@ -28,7 +28,7 @@ export const initialState: TableState = {
   theme: 'default',
   rowColors: Array.from({ length: DEFAULT_ROWS }, () => ''),
   columnColors: Array.from({ length: DEFAULT_COLS }, () => ''),
-  columnTextAlign: Array.from({ length: DEFAULT_COLS }, () => 'left' as TextAlign),
+  columnTextAlign: Array.from({ length: DEFAULT_COLS }, () => 'start' as TextAlign),
   cellColors: {},
   cellTextColors: {},
   rowTextColors: {},
