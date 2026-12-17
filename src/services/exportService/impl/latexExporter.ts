@@ -2,6 +2,7 @@ import type { ExportOptions, ExportStrategy, ExportStyleOptions } from '../expor
 import { exportFileBaseName } from '@/config/export/exportConfig'
 import { downloadUrl, filenameWithExtension } from '../utils'
 import { getEffectiveColSpan } from '@/utils/mergeUtils/mergeUtils'
+import { isRtlLanguage } from '@/utils/locale/localeUtils'
 
 function escapeLatex(value: string): string {
   return value
@@ -24,11 +25,11 @@ function colAlignment(
   colIndex: number,
   columnTextAlign: ExportStyleOptions['columnTextAlign'] | undefined,
 ): string {
-  return columnTextAlign?.[colIndex] === 'center'
-    ? 'c'
-    : columnTextAlign?.[colIndex] === 'right'
-      ? 'r'
-      : 'l'
+  const alignment = columnTextAlign?.[colIndex]
+  if (alignment === 'center') return 'c'
+  if (alignment === 'right') return 'r'
+  if (alignment === 'left') return 'l'
+  return isRtlLanguage() ? 'r' : 'l'
 }
 
 export class LatexExporter implements ExportStrategy {
