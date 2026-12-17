@@ -11,6 +11,7 @@ const localePresetLoaders: Record<string, () => Promise<{ default: PresetDefinit
   no: () => import('./no'),
   ja: () => import('./ja'),
   ar: () => import('./ar'),
+  fa: () => import('./fa'),
 }
 
 export function usePresets(): PresetDefinition[] {
