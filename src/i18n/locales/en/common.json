@@ -73,7 +73,9 @@
     "openPresets": "Open presets",
     "toggleDarkMode": "Switch to {{mode}} mode",
     "closePanelOverlay": "Close panel overlay",
-    "closePanel": "Close panel"
+    "closePanel": "Close panel",
+    "tableWorkspace": "Editable table workspace",
+    "tableControls": "Table editing controls"
   },
   "shortcutKeys": {
     "ctrlZ": "Ctrl+Z",
