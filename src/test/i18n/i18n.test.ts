@@ -33,6 +33,10 @@ describe('i18n init', () => {
     expect(document.documentElement.dir).toBe('rtl')
     expect(document.documentElement.lang).toBe('ar')
 
+    i18nModule.default.emit('languageChanged', 'fa')
+    expect(document.documentElement.dir).toBe('rtl')
+    expect(document.documentElement.lang).toBe('fa')
+
     i18nModule.default.emit('languageChanged', 'en')
     expect(document.documentElement.dir).toBe('ltr')
     expect(document.documentElement.lang).toBe('en')
