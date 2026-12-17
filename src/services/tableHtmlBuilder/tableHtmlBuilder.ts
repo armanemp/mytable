@@ -3,6 +3,7 @@ import { DEFAULT_CAPTION_TEXT_COLOR } from '@/config/colors/colorsConfig'
 import type { CellData } from '@/types/table/cell.types'
 import type { MergeRange } from '@/utils/mergeUtils/mergeUtils.types'
 import { EXCEL_HTML_HEAD, EXCEL_HTML_TAIL } from './templates/htmlTemplates'
+import { getCurrentLanguage, isRtlLanguage } from '@/utils/locale/localeUtils'
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -62,7 +63,10 @@ export function buildHtmlTable(
   if (captionItalic) tableDataAttrs.push(`data-caption-italic="true"`)
   const tableAttrStr = tableDataAttrs.length > 0 ? ' ' + tableDataAttrs.join(' ') : ''
 
-  let html = `<table style="border-collapse: collapse; font-family: Inter, Arial, sans-serif"${tableAttrStr}>\n`
+  const rtl = isRtlLanguage()
+  const lang = getCurrentLanguage()
+  const fontFamily = lang === 'fa' ? 'Tahoma, Arial, sans-serif' : rtl ? 'Arial, Tahoma, sans-serif' : 'Inter, Arial, sans-serif'
+  let html = `<table dir="${rtl ? 'rtl' : 'ltr'}" lang="${lang}" style="border-collapse: collapse; direction: ${rtl ? 'rtl' : 'ltr'}; font-family: ${fontFamily}"${tableAttrStr}>\n`
   if (caption) {
     const capStyles: string[] = ['caption-side: top', 'margin-bottom: 6px', `color: ${captionTextColor ?? DEFAULT_CAPTION_TEXT_COLOR}`]
     if (captionItalic) capStyles.push('font-style: italic')
@@ -99,7 +103,7 @@ export function buildHtmlTable(
       cellStyles.push(`color: ${perCellColor || (isHeader ? hdrFg : contFg)}`)
       if (isHeader) cellStyles.push('font-weight: 700')
       const align = cellTextAlign?.[cell.id]
-      if (align && align !== 'left') cellStyles.push(`text-align: ${align}`)
+      if (align) cellStyles.push(`text-align: ${align}`)
       cellStyles.push(`padding: ${gap}`, 'font-size: 13px')
       if (border) cellStyles.push(`border: ${border}`)
       if (cellStyles.length > 0) attrs.push(`style="${cellStyles.join('; ')}"`)
@@ -157,8 +161,11 @@ export function buildExcelHtml(
   if (captionItalic) bodyDataAttrs.push(`data-caption-italic="true"`)
   const bodyAttrStr = bodyDataAttrs.length > 0 ? ' ' + bodyDataAttrs.join(' ') : ''
 
+  const rtl = isRtlLanguage()
+  const lang = getCurrentLanguage()
+  const fontFamily = lang === 'fa' ? 'Tahoma, Arial, sans-serif' : rtl ? 'Arial, Tahoma, sans-serif' : 'Inter, Arial, sans-serif'
   let body = ''
-  body += `<table style="border-collapse: collapse; font-family: Inter, Arial, sans-serif"${bodyAttrStr}>\n`
+  body += `<table dir="${rtl ? 'rtl' : 'ltr'}" lang="${lang}" style="border-collapse: collapse; direction: ${rtl ? 'rtl' : 'ltr'}; font-family: ${fontFamily}"${bodyAttrStr}>\n`
   if (caption) {
     const capStyles: string[] = [
       `color: ${captionTextColor ?? DEFAULT_CAPTION_TEXT_COLOR}`,
@@ -212,7 +219,7 @@ export function buildExcelHtml(
       if (isHeader) cellStyles.push('font-weight: 700')
 
       const align = cellTextAlign?.[cell.id] ?? (isHeader && !cellTextAlign?.[cell.id] ? 'center' : undefined)
-      if (align && align !== 'left') cellStyles.push(`text-align: ${align}`)
+      if (align) cellStyles.push(`text-align: ${align}`)
 
       cellStyles.push(gap, fsize)
 
