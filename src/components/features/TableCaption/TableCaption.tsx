@@ -246,6 +246,7 @@ function TableCaptionRaw({
       return (
         <>
           <textarea
+            dir="auto"
             ref={textareaRef}
             value={value}
             name="table-caption"
@@ -268,6 +269,7 @@ function TableCaptionRaw({
       <Tooltip>
         <TooltipTrigger asChild>
           <p
+            dir="auto"
             className={cn('cursor-text text-sm font-medium', alignClass)}
             style={combinedStyle}
             onClick={() => setEditing(true)}
@@ -294,7 +296,7 @@ function TableCaptionRaw({
         onMouseDown={onResizeStart}
         className="absolute bottom-0 left-0 right-0 h-2 cursor-row-resize opacity-0 hover:opacity-100 transition-opacity duration-100 bg-primary/20"
         role="separator"
-        aria-label="Resize caption height"
+        aria-label={t('aria.resizeCaption')}
       />
       {ctxMenu ? (
         <>
