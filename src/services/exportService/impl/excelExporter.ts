@@ -7,6 +7,7 @@ import { brand } from '@/config/brand/brandConfig'
 import { downloadUrl, filenameWithExtension } from '../utils'
 import { getEffectiveColSpan, getMergeAtCoord } from '@/utils/mergeUtils/mergeUtils'
 import { isHeaderCell } from '@/context/TableContext'
+import { getCurrentLanguage, isRtlLanguage } from '@/utils/locale/localeUtils'
 
 type ExceljsBorderStyle = 'thin' | 'dotted' | 'dashed' | 'double'
 
@@ -46,9 +47,11 @@ function resolveAlign(
   styles: ExportStyleOptions | undefined,
   isHeader: boolean,
 ): 'left' | 'center' | 'right' {
-  if (styles?.cellTextAlign?.[cellId]) return styles.cellTextAlign[cellId] as 'left' | 'center' | 'right'
-  if (styles?.columnTextAlign?.[col]) return styles.columnTextAlign[col] as 'left' | 'center' | 'right'
-  return isHeader ? 'center' : 'left'
+  const defaultAlign = isRtlLanguage() ? 'right' : 'left'
+  const requested = styles?.cellTextAlign?.[cellId] ?? styles?.columnTextAlign?.[col]
+  if (requested === 'start') return defaultAlign
+  if (requested === 'left' || requested === 'center' || requested === 'right') return requested
+  return isHeader ? 'center' : defaultAlign
 }
 
 export class ExcelExporter implements ExportStrategy {
@@ -69,6 +72,7 @@ export class ExcelExporter implements ExportStrategy {
 
     const workbook = new ExcelJS.Workbook()
     const worksheet = workbook.addWorksheet(brand.name)
+    worksheet.views = [{ rightToLeft: isRtlLanguage() }]
 
     // ── Column widths ──
     if (stylesObj?.columnWidths?.length) {
@@ -84,7 +88,7 @@ export class ExcelExporter implements ExportStrategy {
       const captionCell = worksheet.getCell(1, 1)
       captionCell.value = caption
       captionCell.font = {
-        name: 'Calibri',
+        name: getCurrentLanguage() === 'fa' ? 'Tahoma' : 'Calibri',
         size: 12,
         italic: options.captionItalic ?? true,
         color: { argb: options.captionTextColor ? toArgb(options.captionTextColor) : toArgb(DEFAULT_CAPTION_TEXT_COLOR) },
@@ -146,7 +150,7 @@ export class ExcelExporter implements ExportStrategy {
         }
 
         xlCell.font = {
-          name: 'Calibri',
+          name: getCurrentLanguage() === 'fa' ? 'Tahoma' : 'Calibri',
           size: 11,
           bold: isHeader,
           color: { argb: isHeader ? headerTextHex : contentTextHex },
