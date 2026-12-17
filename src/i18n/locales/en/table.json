@@ -259,5 +259,9 @@
     "latex": "LaTeX",
     "markdown": "Markdown",
     "image": "image"
+  },
+  "mobileSheet": {
+    "settings": "Settings",
+    "presets": "Presets"
   }
 }
