@@ -73,7 +73,9 @@
     "openPresets": "باز کردن الگوها",
     "toggleDarkMode": "تغییر به حالت {{mode}}",
     "closePanelOverlay": "بستن لایهٔ رویی پنل",
-    "closePanel": "بستن پنل"
+    "closePanel": "بستن پنل",
+    "tableWorkspace": "محیط ویرایش جدول",
+    "tableControls": "ابزارهای ویرایش جدول"
   },
   "shortcutKeys": {
     "ctrlZ": "Ctrl+Z",
