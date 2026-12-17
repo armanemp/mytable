@@ -134,7 +134,8 @@
     "undoEmpty": "Nothing left to undo.",
     "tableCleared": "Table cleared.",
     "aiWaitlist": "AI features are coming soon! Reach out to share what you'd like to see.",
-    "pwaUpdate": "A new version is available. Reloading…"
+    "pwaUpdate": "A new version is available. Reloading…",
+    "confirmClear": "Clear all table data?"
   },
   "cookieConsent": {
     "message": "This site uses cookies for analytics. No personal data is collected.",
@@ -148,5 +149,6 @@
   "productHunt": {
     "description": "A minimalist table builder with LaTeX, PDF, and Excel export",
     "checkItOut": "Check it out on Product Hunt"
-  }
+  },
+  "cancel": "Cancel"
 }
