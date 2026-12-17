@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ColumnHeaderCell } from '../ColumnHeaderCell/ColumnHeaderCell'
 import type { TableHeaderRowProps } from './TableHeaderRow.types'
 
@@ -15,12 +16,13 @@ export function TableHeaderRow({
   onAutoFit,
   onContextMenu,
 }: TableHeaderRowProps): ReactNode {
+  const { t } = useTranslation()
   return (
       <div
         data-print-hide data-export-hide
         className="mb-2 grid min-w-max"
       style={{ gridTemplateColumns: columnWidths.map((width) => `${width}px`).join(' '), backgroundColor: '#FFFFFF', border: '1px solid #E5E7EB' }}
-      aria-label="Column formatting controls"
+      aria-label={t('aria.columnFormattingControls')}
     >
       {Array.from({ length: cols }, (_, index) => (
         <ColumnHeaderCell
