@@ -8,17 +8,17 @@ export function MobileFloatingActions({ onOpenSettings, onOpenPresets }: MobileF
   const { t } = useTranslation()
   return (
     <>
-      <div className="fixed bottom-4 z-20 md:hidden" style={{ insetInlineStart: "1rem" }}>
+      <div className="fixed bottom-4 z-20 md:hidden" style={{ insetInlineStart: '1rem' }}>
         <IconButton
-          aria-label={t("aria.openSettings")}
+          aria-label={t('aria.openSettings')}
           className="rounded-full border border-border bg-white shadow-sm"
           icon={<Settings size={18} aria-hidden="true" />}
           onClick={onOpenSettings}
         />
       </div>
-      <div className="fixed bottom-4 z-20 md:hidden" style={{ insetInlineEnd: "1rem" }}>
+      <div className="fixed bottom-4 z-20 md:hidden" style={{ insetInlineEnd: '1rem' }}>
         <IconButton
-          aria-label={t("aria.openPresets")}
+          aria-label={t('aria.openPresets')}
           className="rounded-full border border-border bg-white shadow-sm"
           icon={<Sparkles size={18} aria-hidden="true" />}
           onClick={onOpenPresets}
