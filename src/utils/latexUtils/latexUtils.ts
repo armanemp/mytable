@@ -1,5 +1,6 @@
 import type { CellData } from '../../types/table/cell.types'
 import { LATEX_ESCAPE_MAP, LATEX_COLUMN_ALIGN } from '../../config/latex/latexConfig'
+import { isRtlLanguage } from '@/utils/locale/localeUtils'
 
 export interface LatexOptions {
   columnColors?: string[]
@@ -20,6 +21,7 @@ function colAlignment(colIndex: number, columnTextAlign?: string[]): string {
   const ta = columnTextAlign?.[colIndex]
   if (ta === 'center') return 'c'
   if (ta === 'right') return 'r'
+  if (ta === 'start' || !ta) return isRtlLanguage() ? 'r' : LATEX_COLUMN_ALIGN
   return LATEX_COLUMN_ALIGN
 }
 
