@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import arPresets from '../../../../config/table/presets/ar'
+import faPresets from '../../../../config/table/presets/fa'
 import dePresets from '../../../../config/table/presets/de'
 import enPresets from '../../../../config/table/presets/en'
 import esPresets from '../../../../config/table/presets/es'
@@ -11,6 +12,7 @@ import ptPresets from '../../../../config/table/presets/pt'
 const LOCALES = [
   { code: 'en', presets: enPresets },
   { code: 'ar', presets: arPresets },
+  { code: 'fa', presets: faPresets },
   { code: 'de', presets: dePresets },
   { code: 'es', presets: esPresets },
   { code: 'fr', presets: frPresets },
