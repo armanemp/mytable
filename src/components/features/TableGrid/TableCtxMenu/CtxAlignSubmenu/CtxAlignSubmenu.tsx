@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { CtxAlignSubmenuProps } from './CtxAlignSubmenu.types'
 import type { TextAlign } from '@/context/TableState/TableState.types'
+import { isRtlLanguage } from '@/utils/locale/localeUtils'
 
 const alignIcons: Record<string, ReactNode> = {
   left: <AlignLeft size={14} />,
@@ -20,6 +21,7 @@ export function CtxAlignSubmenu({ currentAlign, onChange, onClose }: CtxAlignSub
   }
 
   const textAlignValues: TextAlign[] = ['left', 'center', 'right']
+  const resolvedCurrentAlign = currentAlign === 'start' ? (isRtlLanguage() ? 'right' : 'left') : currentAlign
 
   return (
     <div className="border-t border-border px-3 py-2">
@@ -27,7 +29,7 @@ export function CtxAlignSubmenu({ currentAlign, onChange, onClose }: CtxAlignSub
         <button
           key={value}
           type="button"
-          className={`flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-xs hover:bg-surface ${currentAlign === value ? 'font-semibold text-primary' : 'text-text-primary'}`}
+          className={`flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-xs hover:bg-surface ${resolvedCurrentAlign === value ? 'font-semibold text-primary' : 'text-text-primary'}`}
           onClick={() => { onChange(value); onClose() }}
         >
           {alignIcons[value]}
