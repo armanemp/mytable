@@ -119,6 +119,7 @@ function TableCellRaw({
     >
       <div
         contentEditable={!isFormula}
+        dir="auto"
         suppressContentEditableWarning
         className={cn(
           'min-h-11 whitespace-pre-wrap break-words p-1.5 outline-none sm:p-2',
