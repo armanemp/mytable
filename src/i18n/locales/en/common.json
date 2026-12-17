@@ -75,7 +75,10 @@
     "closePanelOverlay": "Close panel overlay",
     "closePanel": "Close panel",
     "tableWorkspace": "Editable table workspace",
-    "tableControls": "Table editing controls"
+    "tableControls": "Table editing controls",
+    "resizeCaption": "Resize caption height",
+    "columnFormattingControls": "Column formatting controls",
+    "columnType": "Column type {{index}}"
   },
   "shortcutKeys": {
     "ctrlZ": "Ctrl+Z",
