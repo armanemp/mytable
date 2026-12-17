@@ -13,13 +13,14 @@ import {
 
 export function LanguagePicker({ align = 'end', onSelect }: LanguagePickerProps) {
   const { t, i18n } = useTranslation()
+  const currentLanguage = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split('-')[0]
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" aria-label={t('aria.languageSelect')}>
           <Globe size={16} />
-          {LOCALES.find((l) => l.code === i18n.language)?.name ?? i18n.language.toUpperCase()}
+          {LOCALES.find((l) => l.code === currentLanguage)?.name ?? currentLanguage.toUpperCase()}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align={align}>
@@ -27,7 +28,7 @@ export function LanguagePicker({ align = 'end', onSelect }: LanguagePickerProps)
           <DropdownMenuItem
             key={locale.code}
             onClick={async () => {
-              if (locale.code !== i18n.language) {
+              if (locale.code !== currentLanguage) {
                 await loadLocale(locale.code)
                 i18n.changeLanguage(locale.code)
               }
@@ -35,7 +36,7 @@ export function LanguagePicker({ align = 'end', onSelect }: LanguagePickerProps)
             }}
           >
             {locale.name}
-            {i18n.language === locale.code && <Check size={14} className="ml-auto" />}
+            {currentLanguage === locale.code && <Check size={14} className="ml-auto" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
