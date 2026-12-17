@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { LanguagePicker } from '../../../../components/ui/LanguagePicker/LanguagePicker'
 
-const LOCALE_NAMES = ['English', 'العربية', 'Français', 'Español', 'Português', '日本語', 'Deutsch', 'Norsk']
+const LOCALE_NAMES = ['English', 'العربية', 'فارسی', 'Français', 'Español', 'Português', '日本語', 'Deutsch', 'Norsk', 'Yorùbá']
 
 describe('LanguagePicker', () => {
   it('renders the trigger button with correct aria-label', () => {
@@ -16,7 +16,7 @@ describe('LanguagePicker', () => {
     expect(screen.getByRole('button', { name: 'Select language' })).toHaveTextContent('English')
   })
 
-  it('opens dropdown and displays all 8 locales on click', async () => {
+  it('opens dropdown and displays all 10 locales on click', async () => {
     const user = userEvent.setup()
     render(<LanguagePicker />)
     await user.click(screen.getByRole('button', { name: 'Select language' }))
