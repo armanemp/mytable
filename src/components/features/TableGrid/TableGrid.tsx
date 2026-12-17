@@ -23,7 +23,9 @@ import { TableSkeleton } from '../../ui/TableSkeleton/TableSkeleton'
 import type { TableGridProps } from './TableGrid.types'
 
 export function TableGrid({ tableRef, findMatches, currentFindMatch, caption, blurTableRef, sortedRows, sortedToOriginal, toggleSort, sortAsc, sortDesc, activeSortCol, activeSortDir, isSortDisabled }: TableGridProps): ReactNode {
-  const { t } = useTranslation(['common', 'table'])
+  const { t, i18n } = useTranslation(['common', 'table'])
+  const languageCode = (i18n.resolvedLanguage ?? i18n.language ?? 'en').split('-')[0]
+  const isRtl = languageCode === 'ar' || languageCode === 'fa'
   const { cells } = useTableData()
   const selectedRange = useSelectedRange()
   const {
@@ -187,7 +189,7 @@ export function TableGrid({ tableRef, findMatches, currentFindMatch, caption, bl
         </div>
       )}
       <div ref={tableRef} className="inline-block align-top" style={{ backgroundColor: '#FFFFFF' }} data-table-container>
-        <table ref={gridRef} className="min-w-max border-collapse" style={{ backgroundColor: '#FFFFFF' }} role="grid" aria-label={t('grid.tableEditor')} aria-rowcount={rows} aria-colcount={cols}>
+        <table ref={gridRef} dir={isRtl ? 'rtl' : 'ltr'} className="min-w-max border-collapse" style={{ backgroundColor: '#FFFFFF' }} role="grid" aria-label={t('grid.tableEditor')} aria-rowcount={rows} aria-colcount={cols}>
           <colgroup>
             {columnWidths.map((width, index) => (
               <col key={`col-${index}`} style={{ width }} />
@@ -235,7 +237,7 @@ export function TableGrid({ tableRef, findMatches, currentFindMatch, caption, bl
                           cellColor={cellColors[cell.id] ?? ''}
                           cellTextColor={cellTextColors[cell.id] ?? ''}
                           rowTextColor={rowTextColors[origRowIdx] ?? ''}
-                          textAlign={cellTextAlign[cell.id] || columnTextAlign[colIndex] || 'left'}
+                          textAlign={cellTextAlign[cell.id] || columnTextAlign[colIndex] || 'start'}
                           onRowResizeStart={onRowResizeStart}
                           onAutoFitRow={autoFitRow}
                           onColumnResizeStart={onColumnResizeStart}
