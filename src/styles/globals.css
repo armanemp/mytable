@@ -225,7 +225,7 @@
 }
 
 @media (min-width: 768px) {
-  :root[dir='rtl'] .md\\:ml-6 {
+  :root[dir='rtl'] .md\:ml-6 {
     margin-left: 0 !important;
     margin-right: 1.5rem !important;
   }
